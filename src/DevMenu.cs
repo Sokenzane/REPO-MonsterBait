@@ -14,19 +14,18 @@ namespace MonsterBait
         void Awake() => Instance = this;
 
         static string[] ShowNames => Lang.French ? new[] { "Cymbales", "Disco", "Fanfare", "Breakdance" } : new[] { "Cymbals", "Disco", "Fanfare", "Breakdance" };
-        static readonly Color Accent = new Color(1f, .55f, .15f);
 
         string[] Rows => Lang.French ? new[]
         {
             "Faire apparaître un appât devant moi",
-            "Lancer l'appât le plus proche   <  " + ShowNames[show] + "  >",
+            "Lancer l'appât le plus proche",
             "Compter un monstre appâté tué (test)",
             "Éloigner le monstre le plus proche à 20 m",
             "État",
         } : new[]
         {
             "Spawn a bait in front of me",
-            "Play the nearest bait now   <  " + ShowNames[show] + "  >",
+            "Play the nearest bait now",
             "Count a lured kill (contract test)",
             "Teleport the nearest monster 20 m away",
             "Status",
@@ -46,8 +45,9 @@ namespace MonsterBait
             if (index == 1 && kb.rightArrowKey.wasPressedThisFrame) show = (show + 1) % 4;
             if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
             {
+                DevPanel.Remember("Monster Bait", Rows[index] + (index == 1 ? "  " + ShowNames[show] : ""));
                 try { status = Run(index); }
-                catch (System.Exception e) { status = "Failed, see the log."; Plugin.Log.LogError(e); }
+                catch (System.Exception e) { status = Lang.T("Failed, see the log.", "Échec, voir le log."); Plugin.Log.LogError(e); }
             }
         }
 
@@ -85,33 +85,16 @@ namespace MonsterBait
             return "";
         }
 
+        static readonly Color Accent = new Color(1f, .55f, .15f);
         void OnGUI()
         {
-            if (!IsOpen) return;
-            var rows = Rows;
-            float x = Screen.width - 404, h = 120 + rows.Length * 27;
-            var c = GUI.color;
-            GUI.color = new Color(.04f, .045f, .05f, .82f);
-            GUI.DrawTexture(new Rect(x, 68, 385, h), Texture2D.whiteTexture);
-            GUI.color = Accent;
-            GUI.DrawTexture(new Rect(x, 68, 385, 2), Texture2D.whiteTexture);
-            GUI.color = c;
-            Label(x + 14, 76, 356, 26, Lang.T("MONSTER BAIT    /    HOST", "MONSTER BAIT    /    HÔTE"), 15, Accent);
-            for (int i = 0; i < rows.Length; i++)
-                Label(x + 14, 110 + i * 27, 356, 25, (i == index ? ">  " : "    ") + rows[i], 14, i == index ? Accent : Color.white);
-            Label(x + 14, 68 + h - 58, 356, 24, Lang.T("Arrows to select, Enter to run", "Flèches pour choisir, Entrée pour lancer"), 13, Color.gray);
-            Label(x + 14, 68 + h - 32, 356, 24, status, 13, Color.cyan);
-        }
-
-        static void Label(float x, float y, float w, float h, string text, int size, Color color)
-        {
-            var style = new GUIStyle(GUI.skin.label)
-            {
-                fontSize = size, alignment = TextAnchor.MiddleLeft, richText = false, wordWrap = false,
-                clipping = TextClipping.Clip, fontStyle = FontStyle.Bold
-            };
-            style.normal.textColor = color;
-            GUI.Label(new Rect(x, y, w, h), text, style);
+            if (!IsOpen || Event.current.type != EventType.Repaint) return;
+            var labels = Rows;
+            var rows = new DevPanel.Row[labels.Length];
+            for (int i = 0; i < rows.Length; i++) rows[i] = i == 1 ? DevPanel.Row.Choice(labels[i], ShowNames[show]) : labels[i];
+            string key = ModConfig.DevMenuKey.Value;
+            DevPanel.Draw("Monster Bait", Accent, null, rows, index, null, status, null,
+                Lang.T($"Up/Down: choose   Left/Right: show   Enter: run   {key}: close", $"Haut/Bas : choisir   Gauche/Droite : show   Entrée : lancer   {key} : fermer"));
         }
     }
 }

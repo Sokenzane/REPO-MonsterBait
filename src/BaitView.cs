@@ -32,9 +32,10 @@ namespace MonsterBait
             eyeMats = new Material[rig.EyeRenderers.Length];
             for (int i = 0; i < eyeMats.Length; i++) eyeMats[i] = rig.EyeRenderers[i].material;
 
-            music = Audio(bait.transform, 2f, 30f);
+            var sources = bait.GetComponents<AudioSource>(); // the last two are ours, see BaitPrefab.AddSounds
+            music = Audio(sources[sources.Length - 2], 2f, 30f);
             music.loop = true;
-            shot = Audio(bait.transform, 2f, 30f);
+            shot = Audio(sources[sources.Length - 1], 2f, 30f);
 
             glow = MakeLight(rig.Head, LightType.Point, new Vector3(0, .069f, .11f), new Color(1f, .5f, .15f), .8f, 1.2f);
             spotL = MakeLight(rig.Head, LightType.Spot, BaitModel.EyeL + new Vector3(0, 0, .005f), Color.magenta, 6f, 14f);
@@ -292,9 +293,8 @@ namespace MonsterBait
             sirenA.enabled = sirenB.enabled = siren;
         }
 
-        static AudioSource Audio(Transform parent, float min, float max)
+        static AudioSource Audio(AudioSource a, float min, float max)
         {
-            var a = parent.gameObject.AddComponent<AudioSource>();
             a.spatialBlend = 1; a.rolloffMode = AudioRolloffMode.Linear; a.minDistance = min; a.maxDistance = max;
             a.playOnAwake = false; a.dopplerLevel = 0;
             if (AudioManager.instance && AudioManager.instance.SoundMasterGroup) a.outputAudioMixerGroup = AudioManager.instance.SoundMasterGroup;

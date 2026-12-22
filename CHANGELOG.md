@@ -3,6 +3,27 @@
 All notable changes to this mod are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the mod uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-22
+
+### Fixed
+- No more "Failed to fix AudioMixerGroup" warnings from REPOLib at startup.
+
+## [1.0.2] - 2026-12-22
+
+### Added
+- The test menu lists the last commands used, across all the Sokenzane test menus.
+
+### Changed
+- The test menu has the same look as the other Sokenzane mods: same place, same layout, only the accent colour changes. Values and ON / OFF states line up on the right, and the panel scales with the screen height.
+
+### Fixed
+- The bait no longer logs "Only custom filters can be played" warnings when it appears.
+
+## [1.0.1] - 2026-12-22
+
+### Fixed
+- The bait no longer fills the game log with `StunExplosion` errors while it is in the level.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added

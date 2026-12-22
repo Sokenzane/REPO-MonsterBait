@@ -78,6 +78,7 @@ namespace MonsterBait
                 visual.transform.SetParent(go.transform, false);
                 visual.transform.localPosition = new Vector3(0, -HalfHeight, 0);
                 BaitModel.Build(visual.transform);
+                AddSounds(go);
                 go.AddComponent<BaitItem>();
 
                 var item = ScriptableObject.Instantiate(template);
@@ -125,7 +126,7 @@ namespace MonsterBait
             {
                 if (!c) continue;
                 string n = c.GetType().Name;
-                if (n.StartsWith("ItemGrenade") || n == "ParticleScriptExplosion" || n == "HurtCollider" || n == "ItemBattery")
+                if (n.StartsWith("ItemGrenade") || n == "ParticleScriptExplosion" || n == "StunExplosion" || n == "HurtCollider" || n == "ItemBattery")
                     UnityEngine.Object.DestroyImmediate(c);
             }
             // Looks: every renderer, light and particle system the grenade had.
@@ -138,6 +139,24 @@ namespace MonsterBait
 
             var view = go.GetComponent<PhotonView>();
             if (view && view.ObservedComponents != null) view.ObservedComponents.RemoveAll(c => !c);
+        }
+
+        /// <summary>
+        /// The robot's two sound sources (music, one-shots), after the grenade's own. They are made here, while the
+        /// prefab is inactive: a source added to a live object starts at once without a clip, and because the grenade
+        /// also has a low-pass filter Unity then logs "Only custom filters can be played" for each one.
+        /// </summary>
+        static void AddSounds(GameObject go)
+        {
+            foreach (var a in go.GetComponentsInChildren<AudioSource>(true)) if (!a.clip) a.playOnAwake = false;
+            // REPOLib checks every source's mixer group when the item is registered: use the grenade's.
+            var group = go.GetComponentsInChildren<AudioSource>(true).Select(a => a.outputAudioMixerGroup).FirstOrDefault(g => g);
+            for (int i = 0; i < 2; i++)
+            {
+                var source = go.AddComponent<AudioSource>();
+                source.playOnAwake = false;
+                source.outputAudioMixerGroup = group;
+            }
         }
 
         /// <summary>Replaces the grenade's solid colliders with one box the size of the robot.</summary>
