@@ -3,6 +3,11 @@
 All notable changes to this mod are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the mod uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.4] - 2026-12-22
+
+### Fixed
+- Test menu: when you are dead, the nearest bait and monster are measured from your ghost or camera instead of your body.
+
 ## [1.0.3] - 2026-12-22
 
 ### Fixed

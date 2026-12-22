@@ -51,11 +51,20 @@ namespace MonsterBait
             }
         }
 
+        /// <summary>Dev: where the player is. Once dead, the floor under the ghost or spectator camera, because the avatar stays where it died.</summary>
+        internal static Vector3 Viewer(PlayerAvatar me)
+        {
+            if (!me.isDisabled && !me.deadSet || !Camera.main) return me.transform.position;
+            var eye = Camera.main.transform.position;
+            return Physics.Raycast(eye, Vector3.down, out var floor, 5f, LayerMask.GetMask("Default"), QueryTriggerInteraction.Ignore) ? floor.point : eye;
+        }
+
         string Run(int i)
         {
             var me = PlayerAvatar.instance;
             if (!me) return Lang.T("No player.", "Pas de joueur.");
             var cam = Camera.main ? Camera.main.transform : me.transform;
+            var from = Viewer(me);
             switch (i)
             {
                 case 0:
@@ -64,7 +73,7 @@ namespace MonsterBait
                     var go = REPOLib.Modules.Items.SpawnItem(BaitPrefab.Item, at, Quaternion.Euler(0, cam.eulerAngles.y + 180f, 0));
                     return go ? Lang.T("Bait spawned. Grab it and press E to switch it on.", "Appât posé. Prends-le et appuie sur E pour l'allumer.") : Lang.T("Spawn failed, see the log.", "Échec, voir le log.");
                 case 1:
-                    var b = BaitItem.All.Where(x => x).OrderBy(x => Vector3.Distance(x.Position, me.transform.position)).FirstOrDefault();
+                    var b = BaitItem.All.Where(x => x).OrderBy(x => Vector3.Distance(x.Position, from)).FirstOrDefault();
                     if (!b) return Lang.T("No bait in this level.", "Aucun appât dans ce niveau.");
                     b.ForceShow((ShowKind)show);
                     return Lang.T(ShowNames[show] + " show started.", "Show " + ShowNames[show] + " lancé.");
@@ -73,9 +82,9 @@ namespace MonsterBait
                     return Lang.T("Lured kills this level: ", "Monstres appâtés tués ce niveau : ") + Lure.Kills;
                 case 3:
                     var e = EnemyDirector.instance ? EnemyDirector.instance.enemiesSpawned.Where(p => p && p.Spawned && p.Enemy)
-                        .Select(p => p.Enemy).OrderBy(x => Vector3.Distance(x.transform.position, me.transform.position)).FirstOrDefault() : null;
+                        .Select(p => p.Enemy).OrderBy(x => Vector3.Distance(x.transform.position, from)).FirstOrDefault() : null;
                     if (!e) return Lang.T("No monster spawned.", "Aucun monstre présent.");
-                    var points = SemiFunc.LevelPointsGetPlayerDistance(me.transform.position, 18f, 26f);
+                    var points = SemiFunc.LevelPointsGetPlayerDistance(from, 18f, 26f);
                     if (points == null || points.Count == 0) return Lang.T("No level point 18-26 m away.", "Aucun point du niveau à 18-26 m.");
                     e.EnemyTeleported(points[Random.Range(0, points.Count)].transform.position);
                     return Lang.T("Moved " + e.EnemyParent.enemyName + " away.", e.EnemyParent.enemyName + " éloigné.");
