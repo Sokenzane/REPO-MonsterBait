@@ -17,7 +17,12 @@ Every player needs the mod. The host's settings are used.
 
 In the shop you can try it: it plays a 6-second demo and never breaks.
 
-## The shows
+## The shows and the monsters
+
+Each bait picks one of four shows at random: cymbals, disco, fanfare or breakdance. A monster that is already chasing someone ignores it.
+
+<details>
+<summary>The four shows</summary>
 
 Each bait picks one at random. They all lure monsters the same way; only the look and the sound change.
 
@@ -26,24 +31,32 @@ Each bait picks one at random. They all lure monsters the same way; only the loo
 - **Fanfare**: it plays a little tune on a toy trumpet, with confetti.
 - **Breakdance**: it flips onto its head and spins to a breakbeat, with sparks and siren lights.
 
-## What the monsters do
+</details>
+
+<details>
+<summary>What the monsters do</summary>
 
 - When the show starts, every monster within 30 m heads for the robot. They are sent again every 1.5 seconds, so they stay as long as it plays.
 - If no monster is in range, the nearest one in the level comes instead.
 - A monster standing within 5 m of the robot is distracted: it doesn't see players. Hurting it still makes it fight back.
 - A monster that is already chasing someone is left alone.
 
+</details>
+
 ## With Taxman Contracts
 
 [Taxman Contracts](https://thunderstore.io/c/repo/p/Sokenzane/TaxmanContracts/) 1.6.0 adds a **Bait & Kill** contract ($5K): kill a monster while it is lured by a bait, or in the 6 seconds after. It is only offered when the team owns a bait.
 
-## Language
+## Installation
 
-The mod's texts come in English and French. Set `Language` in the "1. General" section of the config (or in REPOConfig): `Auto`, the default, follows the game's own language setting; `English` and `French` force one. It only changes your screen, so each player can pick their own, and it applies right away. In French, the option names in REPOConfig and the descriptions in the config file (what r2modman shows) are translated too; the keys in the file stay the same, so your settings carry over. The item's name in the shop follows the setting too.
+Use a mod manager (r2modman, Thunderstore Mod Manager): it also installs BepInEx and REPOLib. By hand, copy `MonsterBait.dll` into `BepInEx/plugins/`.
 
-## Settings
+## Configuration
 
-All in the BepInEx config (REPOConfig shows them in game):
+All settings are in the BepInEx config (REPOConfig shows them in game).
+
+<details>
+<summary>All settings</summary>
 
 | Section | Settings |
 |---|---|
@@ -55,15 +68,37 @@ All in the BepInEx config (REPOConfig shows them in game):
 
 Enabled and the Shop settings take effect after a game restart.
 
+</details>
+
+<details>
+<summary>Language: English and French</summary>
+
+The mod's texts come in English and French. Set `Language` in the "1. General" section of the config (or in REPOConfig): `Auto`, the default, follows the game's own language setting; `English` and `French` force one. It only changes your screen, so each player can pick their own, and it applies right away. In French, the option names in REPOConfig and the descriptions in the config file (what r2modman shows) are translated too; the keys in the file stay the same, so your settings carry over. The item's name in the shop follows the setting too.
+
+</details>
+
+<details>
+<summary>Host test menu (off by default)</summary>
+
 The host test menu (End, or through the Sokenzane Dev Hub on F9) can spawn a bait in front of you, start a chosen show on the nearest bait, count a lured kill to test the contract, move the nearest monster 20 m away, and show what is lured.
 
-## For other mods
+</details>
+
+## For modders
+
+<details>
+<summary>API for other mods</summary>
 
 `MonsterBait.MonsterBaitApi` has `IsEnabled()`, `LuredKills()`, `ActiveBaits()`, `OwnedBaits()` and `IsLured(GameObject)` (host side).
 
-## How it is built
+</details>
+
+<details>
+<summary>How it is built</summary>
 
 The mod ships no Unity asset bundle. At startup it copies one of the game's grenades (for its physics, inventory slot, on/off switch and networking), removes the grenade's behaviour and looks, puts the robot in, and registers the copy as a new item through REPOLib. The music and sounds are synthesized in code.
+
+</details>
 
 ## AI disclosure
 
