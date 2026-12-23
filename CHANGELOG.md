@@ -3,6 +3,13 @@
 All notable changes to this mod are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the mod uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.5] - 2026-12-23
+
+### Changed
+- Shorter page: the full guide, settings and test menu open with a click.
+
+No gameplay change.
+
 ## [1.0.4] - 2026-12-22
 
 ### Fixed
