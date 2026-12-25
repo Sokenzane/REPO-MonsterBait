@@ -4,7 +4,9 @@
 
 # Monster Bait
 
-Adds a bait to the R.E.P.O. shop: a wind-up robot the size of a plush toy. Switch it on, throw it, and it puts on a show. Every monster within 30 m walks over to watch, and while they stand next to it they don't notice you.
+**Adds a wind-up robot that puts on a show. Monsters come to watch while you walk out with the loot.**
+
+The robot is the size of a plush toy and you buy it in the shop. Switch it on and throw it. Every monster within 30 m walks over to watch, and while they stand next to it they don't notice you.
 
 Every player needs the mod. The host's settings are used.
 

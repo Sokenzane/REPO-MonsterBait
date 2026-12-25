@@ -1,8 +1,8 @@
 {
   "name": "MonsterBait",
-  "version_number": "1.0.5",
+  "version_number": "1.0.6",
   "website_url": "https://github.com/Sokenzane/REPO-MonsterBait",
-  "description": "Buy a wind-up robot in the shop, switch it on, throw it. It puts on a show and every monster around comes to watch. Everyone needs the mod.",
+  "description": "Adds a wind-up robot that puts on a show. Monsters come to watch while you walk out with the loot. Everyone needs the mod.",
   "dependencies": [
     "BepInEx-BepInExPack-5.4.2100",
     "Zehs-REPOLib-4.5.2"
