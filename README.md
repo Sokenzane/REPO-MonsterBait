@@ -82,7 +82,7 @@ The mod's texts come in English and French. Set `Language` in the "1. General" s
 <details>
 <summary>Host test menu (off by default)</summary>
 
-The host test menu (End, or through the Sokenzane Dev Hub on F9) can spawn a bait in front of you, start a chosen show on the nearest bait, count a lured kill to test the contract, move the nearest monster 20 m away, and show what is lured.
+The host test menu (End, or through the optional [Sokenzane Mods Dev Menu](https://thunderstore.io/c/repo/p/Sokenzane/Sokenzane_Mods_Dev_Menu/) (**F9**)) can spawn a bait in front of you, start a chosen show on the nearest bait, count a lured kill to test the contract, move the nearest monster 20 m away, and show what is lured.
 
 </details>
 
