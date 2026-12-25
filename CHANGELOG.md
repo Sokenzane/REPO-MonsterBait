@@ -3,6 +3,11 @@
 All notable changes to this mod are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the mod uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.6] - 2026-12-25
+
+### Changed
+- New first line and introduction on the mod page. The mod itself is the same as 1.0.5.
+
 ## [1.0.5] - 2026-12-23
 
 ### Changed
