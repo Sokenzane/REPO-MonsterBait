@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 namespace MonsterBait
 {
     /// <summary>Host test menu (default key End, also listed in the Sokenzane Dev Hub on F9).</summary>
-    internal sealed class DevMenu : MonoBehaviour
+    internal sealed partial class DevMenu : MonoBehaviour
     {
         internal static DevMenu Instance { get; private set; }
         public bool IsOpen { get; set; }
@@ -94,7 +94,7 @@ namespace MonsterBait
             return "";
         }
 
-        static readonly Color Accent = new Color(1f, .55f, .15f);
+        internal static readonly Color Accent = new Color(1f, .55f, .15f);
         void OnGUI()
         {
             if (!IsOpen || Event.current.type != EventType.Repaint) return;
